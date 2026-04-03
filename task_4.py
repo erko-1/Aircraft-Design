@@ -4,10 +4,6 @@ import math
 
 print("\n--- Task 4: Wing Design ---\n")
 
-# =========================================================
-# KNOWN PARAMETERS FROM TASK 2
-# =========================================================
-
 # Final values selected / obtained in Task 2
 W0_kg = 191774.0
 W0_N = 1880293.64
@@ -23,10 +19,6 @@ T_installed_total_N = TW_installed * W0_N
 
 mach_cruise = 0.8
 
-# =========================================================
-# NEW ASSUMPTIONS FOR TASK 4
-# =========================================================
-
 # Selected example airfoil:
 # NASA SC(2)-0612 supercritical airfoil
 AR_wing = 9.5
@@ -41,10 +33,6 @@ delta_cl_LE = 0.4
 delta_cl_TE_TO = 0.8
 delta_cl_TE_L = 1.5
 
-# =========================================================
-# WING GEOMETRY
-# =========================================================
-
 sweep_rad = math.radians(sweep_quarter_deg)
 
 S = W0_N / WS_design
@@ -58,26 +46,14 @@ y_MAC = (b / 6.0) * ((1.0 + 2.0 * taper_ratio) / (1.0 + taper_ratio))
 
 K = 1.0 / (math.pi * e * AR_wing)
 
-# =========================================================
-# HIGH-LIFT ESTIMATE
-# =========================================================
-
 CLmax_TO = 0.9 * (clmax_airfoil + delta_cl_LE + delta_cl_TE_TO) * math.cos(sweep_rad)
 CLmax_L = 0.9 * (clmax_airfoil + delta_cl_LE + delta_cl_TE_L) * math.cos(sweep_rad)
-
-# =========================================================
-# COMPRESSIBILITY
-# =========================================================
 
 Mcrit_unswept = 1.0 - 0.065 * (100.0 * tc_ratio) ** 0.6
 Mcrit = 1.0 - (math.cos(sweep_rad) ** 0.6) * (1.0 - Mcrit_unswept)
 
 delta_M = (0.1 / 80.0) ** (1.0 / 3.0)
 MDD = Mcrit + delta_M
-
-# =========================================================
-# OUTPUT
-# =========================================================
 
 print("=" * 60)
 print("TASK 4 WING DESIGN RESULTS")
