@@ -5,10 +5,6 @@ import math
 
 print("\n--- Task 5: CL_alpha at Cruise and Cruise AoA ---\n")
 
-# =========================================================
-# KNOWN PARAMETERS
-# =========================================================
-
 g = 9.80665
 
 # From Task 2
@@ -34,19 +30,11 @@ sweep_quarter_deg = 30.0
 # Geometry / aircraft constants
 fuselage_width = 6.5   # given
 
-# =========================================================
-# DERIVED CRUISE VALUES
-# =========================================================
-
 beta_weight_f = beta_weight_i * wf5 # weight fraction at end of cruise
 beta_weight_avg = 0.5 * (beta_weight_i + beta_weight_f) # average weight fraction during cruise
 
 V_cruise = mach_cruise * a_cruise
 q_cruise = 0.5 * rho_cruise * V_cruise**2
-
-# =========================================================
-# SWEEP AT MAX THICKNESS
-# =========================================================
 
 x_tmax = 0.37
 m_ref = 0.25
@@ -60,20 +48,12 @@ tan_lambda_tmax = math.tan(math.radians(sweep_quarter_deg)) - (
 sweep_tmax_rad = math.atan(tan_lambda_tmax)
 sweep_tmax_deg = math.degrees(sweep_tmax_rad)
 
-# =========================================================
-# EXPOSED WING AREA
-# =========================================================
-
 c_fuselage_side = c_root * (
     1.0 - (1.0 - taper_ratio) * fuselage_width / b
 )
 
 S_hidden = fuselage_width * (c_root + c_fuselage_side) / 2.0
 S_exp = S - S_hidden
-
-# =========================================================
-# CL_ALPHA (MAIN TASK)
-# =========================================================
 
 beta_pg = math.sqrt(1.0 - mach_cruise**2)
 
@@ -101,25 +81,14 @@ CL_alpha = (
 
 CL_alpha_per_deg = CL_alpha / 57.2958
 
-# =========================================================
-# CL AT CRUISE
-# =========================================================
-
 W_cruise_avg = beta_weight_avg * W0_N
 CL_cruise = W_cruise_avg / (q_cruise * S)
 
-# =========================================================
-# CRUISE AoA
-# =========================================================
 
 alpha_L0_deg = -2.0   # explicit assumption
 
 alpha_cruise_deg = alpha_L0_deg + (CL_cruise / CL_alpha) * 57.2958
 alpha_cruise_rad = math.radians(alpha_cruise_deg)
-
-# =========================================================
-# OUTPUT
-# =========================================================
 
 print("=" * 70)
 print("TASK 5 RESULTS")
