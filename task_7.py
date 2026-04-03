@@ -2,10 +2,6 @@ import math
 
 print("\n--- Task 7: Takeoff CLmax, CD0 and Balanced Field Length Check ---\n")
 
-# =========================================================
-# KNOWN PARAMETERS FROM TASK 2 / TASK 6
-# =========================================================
-
 g = 9.80665
 rho_sl = 1.225
 
@@ -32,10 +28,6 @@ R_air = 287.05
 rho_hot = p_sl / (R_air * T_hot)
 sigma = rho_hot / rho_sl
 
-# =========================================================
-# NEW ASSUMPTIONS FOR TASK 7
-# =========================================================
-
 A = 9.5
 sweep_quarter_deg = 30.0
 sweep_quarter_rad = math.radians(sweep_quarter_deg)
@@ -52,26 +44,14 @@ delta_clmax_TE_TO = 0.8
 # Flap drag factor
 FF_flap = 1.2 # because of double-slotted Fowler flaps
 
-# =========================================================
-# TAKEOFF CLmax
-# =========================================================
-
 CLmax_TO = 0.9 * (
     clmax_airfoil
     + delta_clmax_LE_TO
     + delta_clmax_TE_TO
 ) * math.cos(sweep_quarter_rad)
 
-# =========================================================
-# TAKEOFF CD0
-# =========================================================
-
 delta_CD0_HDL_TO = (0.03 * FF_flap - 0.004) / (A ** 0.33)
 CD0_takeoff = CD0_clean + delta_CD0_HDL_TO
-
-# =========================================================
-# BALANCED FIELD LENGTH CHECK
-# =========================================================
 
 TW_required_BFL = (37.5 / 143.5) * WS_design / (sigma * CLmax_TO * s_bfl_m)
 
@@ -80,10 +60,6 @@ bfl_met_engine = TW_installed >= TW_required_BFL
 
 s_bfl_achieved_design = (37.5 / 143.5) * WS_design / (sigma * CLmax_TO * TW_chosen_design)
 s_bfl_achieved_engine = (37.5 / 143.5) * WS_design / (sigma * CLmax_TO * TW_installed)
-
-# =========================================================
-# OUTPUT
-# =========================================================
 
 print("\n--- Task 7 Results ---\n")
 
