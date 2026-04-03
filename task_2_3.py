@@ -7,10 +7,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import fsolve
 
-# =========================================================
-# MISSION ANALYSIS
-# =========================================================
-
 # --- CONSTANTS & GIVEN PARAMETERS ---
 num_passengers = 400
 num_crew = 10
@@ -123,9 +119,6 @@ print(f"Converged MTOM: {W0:.0f} kg")
 print(f"Empty Mass:     {W_empty:.0f} kg")
 print(f"Fuel Mass:      {W_fuel_total:.0f} kg")
 
-# =========================================================
-# CONSTRAINT ANALYSIS
-# =========================================================
 
 print("\n--- Task 2: Constraint Analysis ---\n")
 
@@ -235,10 +228,6 @@ TW_intersect = (beta_cruise / alpha_cruise) * (
 
 print(f"Intersection of Cruise and BFL at W/S = {WS_intersect:.2f} N/m^2")
 
-# =========================================================
-# DESIGN POINT SELECTION
-# =========================================================
-
 print("\n--- Design Point Selection ---\n")
 
 # Choose design point here
@@ -274,9 +263,6 @@ print(f"Takeoff TOFL:         {TW_takeoff_req:.4f}")
 print(f"Balanced Field Length:{TW_bfl_req:.4f}")
 print(f"Climb (OEI):          {TW_climb_req:.4f}")
 
-# =========================================================
-# ENGINE FIT CHECK
-# =========================================================
 
 print("\n--- Engine Fit Check ---\n")
 
@@ -296,10 +282,6 @@ if TW_installed >= TW_required:
     print("Engine is FEASIBLE")
 else:
     print("Engine is NOT FEASIBLE")
-
-# =========================================================
-# FINAL DESIGN VALUES FOR NEXT TASKS
-# =========================================================
 
 print("\n--- Final Design Values for Next Tasks ---\n")
 print(f"Use these values in the following tasks:")
@@ -341,10 +323,6 @@ plt.xlim(500, 15000)
 plt.ylim(0, 1.0)
 plt.show()
 
-
-# =========================================================
-# TASK 3 - ENGINE PERFORMANCE ESTIMATION
-# =========================================================
 
 print("\n--- Task 3: Engine Performance Estimation ---\n")
 
