@@ -2,10 +2,6 @@ import math
 
 print("\n--- Task 6: Cruise Drag and L/D Check ---\n")
 
-# =========================================================
-# KNOWN PARAMETERS FROM TASK 4 / 5
-# =========================================================
-
 mach_cruise = 0.8
 rho_cruise = 0.4416
 a_cruise = 295.0
@@ -25,18 +21,10 @@ CL_cruise = 0.4182     # from Task 5, at cruise conditions / low because of smal
 # Target from Task 2
 LD_target = 18.0
 
-# =========================================================
-# DERIVED VALUES
-# =========================================================
-
 V_cruise = mach_cruise * a_cruise
 q_cruise = 0.5 * rho_cruise * V_cruise**2
 
 K = 1.0 / (math.pi * e * A)
-
-# =========================================================
-# DRAG BUILD-UP
-# =========================================================
 
 # Sutherland viscosity
 T_cruise = 216.65
@@ -83,18 +71,10 @@ CD0_wing = Cf_weighted * FF_wing * Q_wing * (S_wet / S)
 delta_CD0_nonwing = 0.015 # Estimate for non-wing contributions (fuselage, tail, nacelles, pylons, etc.) given from task!!
 CD0_total = CD0_wing + delta_CD0_nonwing
 
-# =========================================================
-# FINAL DRAG & L/D
-# =========================================================
-
 CD_cruise = CD0_total + K * CL_cruise**2
 LD_cruise = CL_cruise / CD_cruise
 
 LD_error_pct = 100 * (LD_cruise - LD_target) / LD_target
-
-# =========================================================
-# OUTPUT
-# =========================================================
 
 print("=" * 70)
 print("TASK 6 RESULTS")
